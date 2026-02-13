@@ -1,0 +1,27 @@
+[project]
+name = "kafka-lag-monitor"
+version = "0.1.0"
+description = "Autonomous Kafka consumer lag monitoring agent powered by CrewAI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "crewai[tools]>=0.108.0",
+    "confluent-kafka>=2.6.0",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0",
+    "rich>=13.0",
+    "schedule>=1.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+
+[project.scripts]
+kafka-lag-monitor = "kafka_lag_monitor.main:main"
+
+[tool.ruff]
+line-length = 100
